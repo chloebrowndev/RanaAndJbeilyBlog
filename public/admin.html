@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | AshGray</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="wrap nav">
+  <a class="logo" href="index.html"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M0 26V10L12 0h18v26H20V10H10v16z" fill="#2e2e2e"/></svg> AshGray</a>
+  <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  <nav class="pill" id="menu">
+    <a href="index.html">Home</a>
+    <a href="index.html#articles">Articles</a>
+    <a href="#" title="Coming soon">E-book</a>
+    <a href="#" title="Coming soon">Podcast</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a class="btn" href="contact.html">Join Now</a>
+</header>
+<main class="wrap page">
+  <section id="auth-view" class="box narrow">
+    <div class="tabs"><button class="on" data-auth="login">Login</button><button data-auth="register">Register</button></div>
+    <form id="login-form">
+      <label>Username or email</label><input name="username" required>
+      <label>Password</label><input name="password" type="password" required>
+      <button class="btn" type="submit">Log in</button>
+    </form>
+    <form id="register-form" class="hidden">
+      <label>Username</label><input name="username" minlength="3" maxlength="40" required>
+      <label>Email</label><input name="email" type="email" required>
+      <label>Password (8+ characters)</label><input name="password" type="password" minlength="8" required>
+      <button class="btn" type="submit">Create admin account</button>
+    </form>
+    <p class="msg" id="auth-msg" role="status"></p>
+  </section>
+
+  <section id="dash" class="hidden">
+    <div class="admin-top"><h1 style="margin:0">Dashboard</h1><button class="btn" id="logout">Log out</button></div>
+    <div class="tabs"><button class="on" data-tab="articles">Articles</button><button data-tab="messages">Messages</button></div>
+
+    <div id="tab-articles">
+      <form id="article-form" class="box">
+        <h2 id="form-title" style="font-weight:400">Add article</h2>
+        <input type="hidden" name="id">
+        <label>Title</label><input name="title" maxlength="150" required>
+        <div class="two">
+          <div><label>Category</label><input name="category" maxlength="40" required></div>
+          <div><label>Published date</label><input name="published_date" type="date" required></div>
+        </div>
+        <label>Content (blank line = new paragraph)</label><textarea name="content" rows="8" required></textarea>
+        <label>Image (JPG, PNG, WEBP or GIF, up to 3 MB)</label><input name="image" type="file" accept="image/*">
+        <button class="btn" type="submit" id="save-btn">Save article</button>
+        <button class="btn light hidden" type="button" id="cancel-edit">Cancel edit</button>
+        <p class="msg" id="article-msg" role="status"></p>
+      </form>
+      <div class="box panel table-wrap">
+        <table><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Likes</th><th>Comments</th><th>Actions</th></tr></thead><tbody id="article-rows"></tbody></table>
+      </div>
+      <div class="box panel hidden" id="detail"></div>
+    </div>
+
+    <div id="tab-messages" class="hidden box table-wrap">
+      <table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Message</th></tr></thead><tbody id="message-rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><span>&copy; AshGray Blog</span><a href="admin.html">Admin</a></footer>
+<script src="/js/main.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
